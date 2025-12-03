@@ -47,7 +47,7 @@ kbin_path = st.sidebar.text_input("KBinsDiscretizer (optional)", value="kbin_dis
 def load_artifacts(preproc_fn, model_fn, kbin_fn=None):
     artifacts = {}
     if os.path.exists(preproc_fn):
-        artifacts['preprocessor'] = joblib.load(preproc_fn, mmap_mode=None)
+        artifacts['preprocessor'] = joblib.load(preproc_fn)
     else:
         artifacts['preprocessor'] = None
 
