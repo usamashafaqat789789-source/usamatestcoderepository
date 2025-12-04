@@ -229,29 +229,6 @@ with colA:
     except Exception as e:
         st.warning("Permutation importance failed: " + str(e))
 
-# SHAP Global
-with colB:
-    st.subheader("SHAP Mean |SHAP value| (global)")
-    try:
-        explainer = shap.TreeExplainer(model)
-        background = shap.sample(X_enc, min(200, X_enc.shape[0]), random_state=42)
-        shap_vals = explainer.shap_values(background)
-
-        if isinstance(shap_vals, list):
-            shap_arr = np.abs(shap_vals[1]).mean(axis=0)
-        else:
-            shap_arr = np.abs(shap_vals).mean(axis=0)
-
-        names = feature_names if len(feature_names)==X_enc.shape[1] else [f"f{i}" for i in range(X_enc.shape[1])]
-        shap_df = pd.DataFrame({"feature": names, "mean_abs_shap": shap_arr}).sort_values("mean_abs_shap", ascending=False).head(20)
-
-        fig2, ax2 = plt.subplots(figsize=(6,5))
-        sns.barplot(x="mean_abs_shap", y="feature", data=shap_df, ax=ax2)
-        ax2.set_title("Top 20 mean |SHAP value|")
-        st.pyplot(fig2)
-    except Exception as e:
-        st.warning("SHAP global importance failed: " + str(e))
-
 # ---------------------------
 # Download predictions
 # ---------------------------
